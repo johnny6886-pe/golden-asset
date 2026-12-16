@@ -28,11 +28,6 @@ if (menu && nav) {
   mobile.addEventListener('change', closeMenu);
   syncMenu();
 }
-const contactButton = document.querySelector('#contactButton');
-const contactNote = document.querySelector('#contactNote');
-if (contactButton && contactNote) {
-  contactButton.addEventListener('click', () => { contactNote.hidden = false; });
-}
 
 const siteHeader = document.querySelector("header");
 if (siteHeader) {
