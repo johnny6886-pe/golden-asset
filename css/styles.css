@@ -571,3 +571,14 @@ header :is(a,button):focus-visible,.dark :is(a,button,summary):focus-visible{out
 .site-footer__bottom .privacy-link{color:var(--stone);font-size:13px;margin:0;text-decoration:underline;text-underline-offset:3px}
 .privacy-notice{font-size:13px;line-height:1.6;color:var(--graphite)}
 .privacy-notice a,.article__copy a[href^="mailto:privacidad"],.article__copy a[href^="https://web3forms.com"]{text-decoration:underline;text-underline-offset:3px;color:inherit}
+
+/* Contacto directo por WhatsApp: componente MIRA */
+.whatsapp-float{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:9;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 5px 18px #0003;isolation:isolate;transition:transform .2s ease}
+.whatsapp-float svg{width:33px;height:33px;display:block}
+.whatsapp-float::before,.whatsapp-float::after{content:"";position:absolute;inset:0;border:2px solid #25D366;border-radius:50%;z-index:-1;animation:ga-whatsapp-pulse 2.8s ease-out infinite;pointer-events:none}
+.whatsapp-float::after{animation-delay:1.4s}
+.whatsapp-float:hover{transform:translateY(-3px);color:#fff}
+.whatsapp-float:focus-visible{outline:2px solid var(--black);outline-offset:3px;box-shadow:0 0 0 3px var(--ivory)}
+@keyframes ga-whatsapp-pulse{0%{transform:scale(1);opacity:.65}75%,100%{transform:scale(1.65);opacity:0}}
+@media(max-width:600px){.whatsapp-float{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px}body:has(.whatsapp-float) footer{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float::before,.whatsapp-float::after{animation:none;opacity:0}.whatsapp-float{transition:none}.whatsapp-float:hover{transform:none}}
